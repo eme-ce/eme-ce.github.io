@@ -1,0 +1,13 @@
+{{ define "main" }}
+  {{ .Content }}
+
+  {{ with site.GetPage "/blog" }}
+    {{ $blog := . }}
+    {{ $posts := .RegularPagesRecursive.ByDate.Reverse }}
+    {{ with $posts }}
+      <h2>Últimos posts</h2>
+      {{ partial "post-list.html" (first 5 .) }}
+      {{ if gt (len .) 5 }}<p class="more"><a href="{{ $blog.RelPermalink }}">ver todos →</a></p>{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

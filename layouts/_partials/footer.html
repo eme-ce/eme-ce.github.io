@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <span>&copy; {{ now.Format "2006" }} {{ site.Copyright | default site.Title }}</span>
+  <ul>
+    {{ with site.Params.social }}
+      {{ with .github }}<li><a href="https://github.com/{{ . }}" rel="me">github</a></li>{{ end }}
+      {{ with .linkedin }}<li><a href="https://www.linkedin.com/in/{{ . }}" rel="me">linkedin</a></li>{{ end }}
+      {{ with .mastodon }}<li><a href="{{ . }}" rel="me">mastodon</a></li>{{ end }}
+      {{ with .email }}<li><a href="mailto:{{ . }}">email</a></li>{{ end }}
+    {{ end }}
+    {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">rss</a></li>{{ end }}
+  </ul>
+</footer>
