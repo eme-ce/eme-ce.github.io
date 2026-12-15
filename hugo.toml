@@ -1,18 +1,65 @@
 baseURL = 'https://eme-ce.github.io/'
-locale = 'latam'
+locale = 'es-AR'
 title = 'bLogging'
+titleCaseStyle = 'firstupper'
+copyright = 'MatiasC.'
+enableRobotsTXT = true
+enableGitInfo = true
+timeZone = 'America/Argentina/Buenos_Aires'
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = 'emeCe'
+  description = 'Blog/log personal: notas técnicas, enlaces y proyectos.'
+  dateFormat = '02 Jan 2006'
+  # Enlaces del footer. Dejar vacío para ocultar.
+  [params.social]
+    github = 'eme-ce'
+    linkedin = ''
+    email = ''
+    mastodon = ''
+
+[permalinks]
+  [permalinks.page]
+    blog = '/blog/:year/:month/:slug/'
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[outputs]
+  home = ['html', 'rss']
+  section = ['html', 'rss']
+  taxonomy = ['html']
+  term = ['html', 'rss']
 
 [[menus.main]]
-  name = 'Home'
+  name = '/home'
   pageRef = '/'
   weight = 8
 
 [[menus.main]]
-  name = 'About'
+  name = '/about'
   pageRef = '/about'
   weight = 16
 
 [[menus.main]]
-  name = 'Blog'
+  name = '/blog'
   pageRef = '/blog'
   weight = 24
+
+[[menus.main]]
+  name = '/tags'
+  pageRef = '/tags'
+  weight = 40

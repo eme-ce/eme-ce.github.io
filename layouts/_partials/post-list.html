@@ -1,0 +1,15 @@
+{{/* Recibe una colección de páginas; las agrupa por año. */}}
+{{ range .GroupByDate "2006" }}
+  <h2 class="year">{{ .Key }}</h2>
+  <ul class="post-list">
+    {{ range .Pages }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan" }}</time>
+        <div>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <span class="draft">·borrador</span>{{ end }}
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

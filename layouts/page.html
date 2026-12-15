@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <article>
+    <header>
+      <h1>{{ .Title }}</h1>
+      {{ partial "post-meta.html" . }}
+    </header>
+
+    {{ if and .Params.toc (gt (len .TableOfContents) 32) }}
+      <details class="toc" open>
+        <summary>Contenido</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+
+    {{ .Content }}
+
+    {{ partial "tags.html" . }}
+  </article>
+
+  {{ $pages := .CurrentSection.RegularPagesRecursive.ByDate }}
+  {{ $older := $pages.Next . }}
+  {{ $newer := $pages.Prev . }}
+  {{ if or $older $newer }}
+    <nav class="post-nav" aria-label="Posts">
+      {{ with $older }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+      {{ with $newer }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </nav>
+  {{ end }}
+
+  {{ if strings.Contains .Content "class=\"highlight\"" }}
+    {{ partial "copy-code.html" . }}
+  {{ end }}
+{{ end }}
