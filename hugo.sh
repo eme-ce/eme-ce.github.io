@@ -42,8 +42,7 @@ slugify() {
     | LC_ALL=C sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g'
 }
 
-# Crea content/blog/<año>/YYYYMMDD-<titulo>.md (o carpeta, para bundle).
-# tipos: post (default) | note (nota corta) | bundle (carpeta con imágenes/archivos)
+# Crea content/blog/<año>/YYYYMMDD-<slug>.md; kind: post (default) | note | bundle (carpeta)
 new_post() {
   local title="${1:?uso: ./hugo.sh new <titulo> [post|note|bundle]}"
   local kind="${2:-post}"

@@ -1,5 +1,8 @@
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 {{- $desc := .Description | default .Summary | default site.Params.description | plainify | strings.TrimSpace | truncate 160 }}
 <meta name="description" content="{{ $desc }}">
@@ -7,7 +10,6 @@
 <link rel="canonical" href="{{ .Permalink }}">
 {{ if .Draft }}<meta name="robots" content="noindex">{{ end }}
 
-{{/* Open Graph, Twitter cards y schema.org (plantillas embebidas de Hugo) */}}
 {{ partial "opengraph.html" . }}
 {{ partial "twitter_cards.html" . }}
 {{ partial "schema.html" . }}

@@ -3,11 +3,11 @@ date = '2026-12-15T23:49:05Z'
 draft = true
 title = 'Reestyling'
 slug = 'reestyling'
-description = ''  # 1 línea: se usa en listados, buscadores y previews al compartir
+description = ''
 author = 'emeCe'
-categories = []   # una sola, amplia: p. ej. 'log', 'notas', 'proyectos'
-tags = []         # específicos: p. ej. ['hugo', 'docker']
-toc = false       # true para mostrar tabla de contenidos (posts largos)
+categories = []
+tags = []
+toc = false
 +++
 
 Introducción: qué problema se resuelve o de qué trata el post, en 2-3 líneas.

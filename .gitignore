@@ -1,9 +1,7 @@
-# Hugo: artefactos de build (los genera el workflow de GitHub Actions)
 /public/
 /resources/_gen/
 .hugo_build.lock
 
-# SO / editores
 .DS_Store
 .vscode/
 .idea/

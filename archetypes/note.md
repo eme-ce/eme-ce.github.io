@@ -12,4 +12,4 @@ tags = []
 
 Nota corta o enlace comentado.
 
-- Fuente: [título](https://ejemplo.com)
+- Fuente: [título](https://google.com)

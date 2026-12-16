@@ -14,7 +14,6 @@ timeZone = 'America/Argentina/Buenos_Aires'
   author = 'emeCe'
   description = 'Blog/log personal: notas técnicas, enlaces y proyectos.'
   dateFormat = '02 Jan 2006'
-  # Enlaces del footer. Dejar vacío para ocultar.
   [params.social]
     github = 'eme-ce'
     linkedin = ''
@@ -25,18 +24,9 @@ timeZone = 'America/Argentina/Buenos_Aires'
   [permalinks.page]
     blog = '/blog/:year/:month/:slug/'
 
-[taxonomies]
-  tag = 'tags'
-  category = 'categories'
-
 [markup]
   [markup.highlight]
     noClasses = false
-  [markup.tableOfContents]
-    startLevel = 2
-    endLevel = 3
-  [markup.goldmark.renderer]
-    unsafe = false
 
 [outputs]
   home = ['html', 'rss']

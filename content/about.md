@@ -4,4 +4,4 @@ subtitle = ''
 layout = 'about'
 +++
 
-Este espacio es una especie de blog/log personal, donde comparto notas técnicas, enlaces y proyectos.
+blog/log personal, donde subo enlaces, proyectos, notas técnicas, pruebas.
